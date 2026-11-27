@@ -1,5 +1,4 @@
 import { WtIcon } from '@mache-hangar/components/react';
-import { Tooltip } from 'antd';
 import type { TableCommand, TableState } from '../table/commands';
 
 type Props = {
@@ -52,16 +51,16 @@ export function CellProperties({ state, disabled, onCommand }: Props) {
       <span className="lunar-table-properties__label">Background</span>
       <div className="lunar-table-properties__colors" role="group" aria-label="Cell background color">
         {['#ffffff', '#f1f4f8', '#fff0b3', '#d9f5e5', '#dde7ff', '#fce0e0'].map(color => (
-          <Tooltip title={color} key={color}>
-            <button
-              type="button"
-              aria-label={`Cell background ${color}`}
-              style={{ backgroundColor: color }}
-              disabled={blocked}
-              onMouseDown={event => event.preventDefault()}
-              onClick={() => onCommand({ action: 'cell_style', backgroundColor: color })}
-            />
-          </Tooltip>
+          <button
+            key={color}
+            type="button"
+            title={color}
+            aria-label={`Cell background ${color}`}
+            style={{ backgroundColor: color }}
+            disabled={blocked}
+            onMouseDown={event => event.preventDefault()}
+            onClick={() => onCommand({ action: 'cell_style', backgroundColor: color })}
+          />
         ))}
       </div>
       <button
@@ -86,18 +85,18 @@ export function TableProperties({ state, disabled, onCommand }: Props) {
           <span className="lunar-table-properties__label">Alignment</span>
           <div className="lunar-table-properties__row" role="group" aria-label="Table alignment">
             {(['left', 'center', 'right'] as const).map(align => (
-              <Tooltip title={`Align ${align}`} key={align}>
-                <button
-                  type="button"
-                  className="lunar-table-button"
-                  disabled={disabled}
-                  aria-label={`Align ${align}`}
-                  onMouseDown={event => event.preventDefault()}
-                  onClick={() => onCommand({ action: 'table_style', align })}
-                >
-                  <WtIcon name={`align_${align}`} size="18" />
-                </button>
-              </Tooltip>
+              <button
+                key={align}
+                type="button"
+                className="lunar-table-button"
+                disabled={disabled}
+                title={`Align ${align}`}
+                aria-label={`Align ${align}`}
+                onMouseDown={event => event.preventDefault()}
+                onClick={() => onCommand({ action: 'table_style', align })}
+              >
+                <WtIcon name={`align_${align}`} size="18" />
+              </button>
             ))}
           </div>
           <span className="lunar-table-properties__label">Width</span>

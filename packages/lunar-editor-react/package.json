@@ -55,11 +55,11 @@
     "mathlive": "0.110.0"
   },
   "devDependencies": {
-    "@mache-hangar/components": "latest",
+    "@mache-hangar/components": "workspace:*",
+    "@mache-hangar/lunar-editor-core": "workspace:*",
     "@types/node": "^22.13.5",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "antd": "5.29.3",
     "jsdom": "^26.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -68,9 +68,8 @@
     "vite": "^7.2.4"
   },
   "peerDependencies": {
-    "@mache-hangar/components": "^0.1.4",
-    "@mache-hangar/lunar-editor-core": "latest",
-    "antd": "^5.27.6",
+    "@mache-hangar/components": ">=0.1.4",
+    "@mache-hangar/lunar-editor-core": ">=0.0.3",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
@@ -90,9 +89,6 @@
   },
   "peerDependenciesMeta": {
     "@mache-hangar/components": {
-      "optional": true
-    },
-    "antd": {
       "optional": true
     }
   }

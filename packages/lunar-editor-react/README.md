@@ -92,8 +92,7 @@ Tab/Shift+Tab 在单元格间移动，末格 Tab 新增一行并移动到第一�
 
 `extensions/table-ui` 提供 `InsertTableButton`、`TableToolbar` 和 props 类型。
 包含尺寸选择器、浮动工具栏、行列菜单、合并/拆分、属性面板、选区边框及键盘焦点交互。
-UI 使用 Ant Design 5 和组件库的 WtIcon；仅使用该入口时需要安装可选 peer dependencies
-`antd@^5.27.6`、`@mache-hangar/components@^0.1.4`。基础编辑器和 table 命令入口不加载这两个 UI 包。
+使用该入口时需要安装 `@mache-hangar/components`，用于工具栏图标。
 引入 `extensions/table-ui.css`，配合 `extensions/table.css` 使用。
 
 ```tsx

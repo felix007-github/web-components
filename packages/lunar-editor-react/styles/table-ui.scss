@@ -107,47 +107,82 @@
     outline: 2px solid #667eea;
     outline-offset: 1px;
   }
-  &[aria-pressed='true'] {
+  &[aria-pressed='true'],
+  &[aria-expanded='true'] {
     color: #1e4db7;
     background: #e8efff;
   }
 }
 
 .lunar-table-popover {
-  .ant-dropdown-menu {
-    min-width: 190px;
-    padding: 5px;
-  }
-  .ant-dropdown-menu-item {
-    min-height: 32px;
-    font-size: 13px;
-  }
-  .ant-dropdown-menu-item-selected {
-    color: #274bbb;
-    background: #edf1ff;
-  }
-  .ant-popover-inner {
-    padding: 16px;
-    border: 1px solid #dfe4eb;
-    border-radius: 6px;
-    box-shadow: 0 4px 18px rgb(24 39 65 / 14%);
-  }
-}
-
-.lunar-table-cell-menu {
-  width: 246px;
-  padding-bottom: 4px;
+  position: fixed;
+  z-index: 1001;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
   border: 1px solid #dfe4eb;
   border-radius: 6px;
   background: #fff;
+  color: #27384e;
+  font-size: 14px;
+  line-height: 1.5;
   box-shadow: 0 4px 18px rgb(24 39 65 / 14%);
-  .ant-dropdown-menu {
-    box-shadow: none;
+
+  &--dialog {
+    padding: 16px;
   }
 }
 
-.lunar-table-cell-menu__hint {
+.lunar-table-menu {
   display: grid;
+  min-width: 190px;
+  padding: 5px;
+}
+
+.lunar-table-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+
+  &[aria-checked='true'] {
+    color: #274bbb;
+    background: #edf1ff;
+  }
+  &:hover:not(:disabled) {
+    background: #e8efff;
+  }
+  &:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: -2px;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.lunar-table-menu__separator {
+  height: 1px;
+  margin: 4px 0;
+  background: #e6e9ef;
+}
+
+.lunar-table-cell-menu__hint {
+  box-sizing: border-box;
+  display: grid;
+  width: 228px;
   gap: 4px;
   margin: 0 8px 4px;
   padding: 10px 4px;
@@ -163,6 +198,7 @@
 
 .lunar-table-picker {
   width: 224px;
+  max-width: 100%;
   color: #435466;
 }
 .lunar-table-picker__dimensions {
@@ -217,6 +253,7 @@
 .lunar-table-properties {
   display: grid;
   width: 250px;
+  max-width: 100%;
   gap: 10px;
   color: #435466;
   strong {

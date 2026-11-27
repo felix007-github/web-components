@@ -35,7 +35,7 @@ export default defineConfig({
       fileName: (format, entryName) => entryName + (format === 'es' ? '.js' : '.cjs'),
     },
     rollupOptions: {
-      external: id => /^(react(?:-dom)?(?:\/|$)|@mache-hangar\/(?:lunar-editor-core|components)(?:\/|$)|antd(?:\/|$)|mathlive(?:\/|$))/.test(id),
+      external: id => /^(react(?:-dom)?(?:\/|$)|@mache-hangar\/(?:lunar-editor-core|components)(?:\/|$)|mathlive(?:\/|$))/.test(id),
     },
   },
 });
