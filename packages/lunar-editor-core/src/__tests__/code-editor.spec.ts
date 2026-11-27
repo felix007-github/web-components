@@ -5,7 +5,7 @@ import { EditorView } from '@codemirror/view';
 import { CodeEditorController } from '../controllers/code-editor-controller';
 import { formatter } from '../code/formatter';
 
-describe('code editor language changes', () => {
+describe('code editor configuration', () => {
   let controller: CodeEditorController;
   let host: HTMLDivElement;
 
@@ -64,6 +64,40 @@ describe('code editor language changes', () => {
     expect(panes[1].state.facet(EditorState.readOnly)).toBe(false);
     await controller.updateProps({ isShowDiff: false });
     expect(controller.editor!.codeEditor.state.facet(language)?.name).toBe('json');
+  });
+
+  it('toggles visual line wrapping with Alt+Z without changing content, selection or history', async () => {
+    const view = controller.editor!.codeEditor;
+    view.dispatch({ changes: { from: 3, insert: 'X' }, selection: { anchor: 4 } });
+    const state = view.state;
+    const wrapped = (editor: EditorView) => editor.contentDOM.classList.contains('cm-lineWrapping');
+    const pressAltZ = (editor: EditorView, repeat = false) => {
+      const event = new KeyboardEvent('keydown', {
+        key: 'z',
+        altKey: true,
+        bubbles: true,
+        cancelable: true,
+        repeat,
+      });
+      editor.contentDOM.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+    };
+
+    expect(wrapped(view)).toBe(false);
+    pressAltZ(view);
+    pressAltZ(view, true);
+    expect(wrapped(view)).toBe(true);
+    expect(view.state.doc.eq(state.doc)).toBe(true);
+    expect(view.state.selection.eq(state.selection)).toBe(true);
+    expect(undoDepth(view.state)).toBe(undoDepth(state));
+
+    await controller.updateProps({ isShowDiff: true });
+    const panes = Array.from(host.querySelectorAll<HTMLElement>('.cm-mergeView .cm-editor')).map(element => EditorView.findFromDOM(element)!);
+    expect(panes.map(wrapped)).toEqual([true, true]);
+    pressAltZ(panes[1]);
+    expect(panes.map(wrapped)).toEqual([false, false]);
+    expect(wrapped(view)).toBe(false);
+    expect(await controller.getValue(false)).toBe(state.doc.toString());
   });
 
   it('loads the formatter only when formatting is requested', async () => {
