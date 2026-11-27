@@ -1,8 +1,8 @@
 packages:
-  - "packages/*"
-  - "docs"
-  - "playground/*"
-  - "app/*"
+  - 'packages/*'
+  - 'docs'
+  - 'playground/*'
+  - 'app/*'
 
 # VitePress 1.x bundles the MarkdownIt 14.1 type surface.
 overrides:
@@ -15,3 +15,6 @@ allowBuilds:
   unrs-resolver: true
   vitepress-theme-demoblock: true
   vue-demi: true
+
+minimumReleaseAgeExclude:
+  - '@mache-hangar/lunar-editor-core@0.0.3'

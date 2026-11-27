@@ -1,6 +1,6 @@
 {
   "name": "@mache-hangar/lunar-editor-react",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "type": "module",
   "description": "Native React HTML editor components backed by lunar-editor-core",
   "exports": {
@@ -52,27 +52,27 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@mache-hangar/lunar-editor-core": "workspace:*",
     "mathlive": "0.110.0"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0",
+    "@mache-hangar/components": "latest",
     "@types/node": "^22.13.5",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "antd": "5.29.3",
+    "jsdom": "^26.1.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "sass": "^1.95.0",
     "typescript": "^5.9.3",
-    "vite": "^7.2.4",
-    "@mache-hangar/components": "workspace:*",
-    "antd": "5.29.3"
+    "vite": "^7.2.4"
   },
   "peerDependencies": {
-    "react": "^18.0.0 || ^19.0.0",
-    "react-dom": "^18.0.0 || ^19.0.0",
     "@mache-hangar/components": "^0.1.4",
-    "antd": "^5.27.6"
+    "@mache-hangar/lunar-editor-core": "latest",
+    "antd": "^5.27.6",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "license": "MIT",
   "homepage": "https://github.com/felix007-github/web-components/tree/main/packages/lunar-editor-react#readme",
